@@ -1,0 +1,47 @@
+# ChairDekho @ khulega-online EC2 — separate file; do not edit other site vhosts.
+# DNS: chairdekho.in, www.chairdekho.in, api.chairdekho.in → EC2 public IP
+# After DNS: sudo certbot --nginx -d chairdekho.in -d www.chairdekho.in -d api.chairdekho.in
+
+upstream chairdekho_frontend {
+    server 127.0.0.1:3101;
+    keepalive 32;
+}
+
+upstream chairdekho_api {
+    server 127.0.0.1:8101;
+    keepalive 16;
+}
+
+server {
+    listen 80;
+    server_name chairdekho.in www.chairdekho.in;
+
+    client_max_body_size 25M;
+
+    location / {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_pass http://chairdekho_frontend;
+    }
+}
+
+server {
+    listen 80;
+    server_name api.chairdekho.in;
+
+    client_max_body_size 25M;
+
+    location / {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_pass http://chairdekho_api;
+    }
+}

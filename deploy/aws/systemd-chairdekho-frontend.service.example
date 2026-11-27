@@ -1,0 +1,16 @@
+[Unit]
+Description=ChairDekho Next.js frontend
+After=network.target chairdekho-backend.service
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/srv/chairdekho/chairdekho-frontend
+Environment=NODE_ENV=production
+Environment=PORT=3101
+ExecStart=/usr/bin/npm run start
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
