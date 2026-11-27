@@ -44,13 +44,14 @@ async def get_me(
 async def get_brand_settings(_=Depends(get_current_admin)):
     """Locked brand / notification settings (env-managed, read-only)."""
     from app.config import settings
+    from app.sms import exotel
 
     return {
         "brand_name": settings.BRAND_NAME or "Amakund Producer Company Limited",
         "phone": settings.ADMIN_NOTIFY_PHONE or "9699164131",
         "email": settings.ADMIN_NOTIFY_EMAIL or "brjangu29@gmail.com",
         "locked": True,
-        "otp_enabled": bool(settings.RENFLAIR_API_KEY) and not settings.otp_debug_enabled,
+        "otp_enabled": exotel.is_configured() and not settings.otp_debug_enabled,
         "order_sms_enabled": bool(settings.RENFLAIR_API_KEY),
     }
 

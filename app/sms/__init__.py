@@ -1,1 +1,1 @@
-# Renflair SMS integration
+# SMS: Exotel (login OTP), Renflair (optional order notifications)
