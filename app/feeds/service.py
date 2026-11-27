@@ -14,38 +14,28 @@ from app.config import settings
 from app.models import Product, ProductVariant
 
 
-FEED_BRAND = "ChairDekho"
+FEED_BRAND = "Amakund Producer Company Limited"
 
-_BRAND_SUFFIX_RE = re.compile(r"\s*[|\u2013\u2014-]\s*chair\s*dekho(\.com)?\s*$", re.I)
+_BRAND_SUFFIX_RE = re.compile(
+    r"\s*[|\u2013\u2014-]\s*(chair\s*dekho(\.com)?|amakund(\s*producer(\s*company)?(\s*limited)?)?)\s*$",
+    re.I,
+)
 
 # First match wins; checked against name, then product_type metafield, then category.
 _GOOGLE_CATEGORIES = [
-    (
-        re.compile(r"office|revolving|executive|ergonomic|computer|study", re.I),
-        "Furniture > Office Furniture > Office Chairs",
-    ),
-    (re.compile(r"\bstools?\b", re.I), "Furniture > Chairs > Table & Bar Stools"),
-    (re.compile(r"\btables?\b", re.I), "Furniture > Tables"),
-    (
-        re.compile(r"garden|outdoor|patio|lawn|balcony", re.I),
-        "Furniture > Outdoor Furniture > Outdoor Seating",
-    ),
-    (
-        re.compile(r"dining|cafe|restaurant", re.I),
-        "Furniture > Chairs > Kitchen & Dining Room Chairs",
-    ),
-    (
-        re.compile(r"arm\s*chair|with\s+arms?", re.I),
-        "Furniture > Chairs > Arm Chairs, Recliners & Sleeper Chairs",
-    ),
+    (re.compile(r"necklace|mala", re.I), "Apparel & Accessories > Jewelry > Necklaces"),
+    (re.compile(r"bracelet|bangle", re.I), "Apparel & Accessories > Jewelry > Bracelets"),
+    (re.compile(r"earring|jhumka", re.I), "Apparel & Accessories > Jewelry > Earrings"),
+    (re.compile(r"ring|anklet", re.I), "Apparel & Accessories > Jewelry"),
+    (re.compile(r"bead|beadwork", re.I), "Arts & Entertainment > Hobbies & Creative Arts > Arts & Crafts"),
 ]
-_DEFAULT_GOOGLE_CATEGORY = "Furniture > Chairs"
+_DEFAULT_GOOGLE_CATEGORY = "Apparel & Accessories > Jewelry"
 _KIDS_RE = re.compile(r"\bkids?\b|child|baby", re.I)
 
 
 def _site_url() -> str:
     """Storefront origin for product links; must match the canonical (non-www) URLs."""
-    url = (settings.FRONTEND_URL or "https://chairdekho.in").rstrip("/")
+    url = (settings.FRONTEND_URL or "http://localhost:3000").rstrip("/")
     return re.sub(r"^(https?://)www\.", r"\1", url)
 
 
@@ -151,7 +141,7 @@ def product_to_feed_row(product: Product) -> dict:
         "image_link": primary,
         "additional_image_link": extra,
         "brand": FEED_BRAND,
-        "product_type": _clean_text(product.category, 200) or "Chairs",
+        "product_type": _clean_text(product.category, 200) or "Beadwork",
         "google_product_category": _google_category(product),
         "age_group": _age_group(product),
         "color": _color(product),

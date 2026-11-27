@@ -1,0 +1,15 @@
+[Unit]
+Description=Amakund FastAPI backend
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/srv/amakund/amakund-backend
+Environment=PATH=/srv/amakund/amakund-backend/.venv/bin
+ExecStart=/srv/amakund/amakund-backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8101
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

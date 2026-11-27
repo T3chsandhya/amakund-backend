@@ -67,26 +67,27 @@ def _api_public_base() -> str:
 
     Preference:
     1. API_PUBLIC_URL (full URL, optional)
-    2. Derive from FRONTEND_URL for ChairDekho (api.chairdekho.in + API_V1_PREFIX)
+    2. Derive from FRONTEND_URL (e.g. beadworks.khulega.online → api.beadworks.khulega.online)
     3. Localhost for development
     """
     base = (settings.API_PUBLIC_URL or "").rstrip("/")
     if base:
         return base
 
-    frontend = (settings.FRONTEND_URL or "").lower()
-    prefix = settings.API_V1_PREFIX or "/api/v1"
-    if "chairdekho.in" in frontend:
-        return f"https://api.chairdekho.in{prefix}"
+    from urllib.parse import urlparse
 
-    if settings.ENVIRONMENT.lower() in {"production", "prod"}:
-        return f"https://api.chairdekho.in{prefix}"
+    frontend = (settings.FRONTEND_URL or "").strip()
+    prefix = settings.API_V1_PREFIX or "/api/v1"
+    host = urlparse(frontend).hostname if frontend else None
+
+    if host and settings.ENVIRONMENT.lower() in {"production", "prod"}:
+        return f"https://api.{host}{prefix}"
 
     return f"http://localhost:8000{prefix}"
 
 
 def _frontend_base() -> str:
-    return (settings.FRONTEND_URL or "https://www.chairdekho.in").rstrip("/")
+    return (settings.FRONTEND_URL or "https://beadworks.khulega.online").rstrip("/")
 
 
 async def _build_checkout(
@@ -142,8 +143,8 @@ def _customer_email(customer: dict) -> str:
         return email
     phone = "".join(ch for ch in str(customer.get("mobile") or "") if ch.isdigit())
     if phone:
-        return f"{phone}@orders.chairdekho.in"
-    return "orders@chairdekho.in"
+        return f"{phone}@orders.beadworks.khulega.online"
+    return "orders@beadworks.khulega.online"
 
 
 async def create_payment_order(
@@ -199,7 +200,7 @@ async def _create_payu_order(checkout: dict, customer: dict, user_id: int | None
     firstname = (customer.get("name") or "Customer")[:60]
     email = _customer_email(customer)
     phone = "".join(ch for ch in str(customer.get("mobile") or "") if ch.isdigit())[-10:]
-    productinfo = "ChairDekho Order"
+    productinfo = f"{settings.BRAND_NAME or 'Amakund'} Order"
     udf1 = str(user_id or "")
     key = settings.PAYU_KEY
     salt = settings.PAYU_SALT

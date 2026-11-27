@@ -1,20 +1,19 @@
-# ChairDekho @ khulega-online EC2 — separate file; do not edit other site vhosts.
-# DNS: chairdekho.in, www.chairdekho.in, api.chairdekho.in → EC2 public IP
-# After DNS: sudo certbot --nginx -d chairdekho.in -d www.chairdekho.in -d api.chairdekho.in
+# Amakund / beadworks @ khulega-online EC2 — separate file; do not edit other site vhosts.
+# After DNS: sudo certbot --nginx -d beadworks.khulega.online -d api.beadworks.khulega.online
 
-upstream chairdekho_frontend {
+upstream amakund_frontend {
     server 127.0.0.1:3101;
     keepalive 32;
 }
 
-upstream chairdekho_api {
+upstream amakund_api {
     server 127.0.0.1:8101;
     keepalive 16;
 }
 
 server {
     listen 80;
-    server_name chairdekho.in www.chairdekho.in;
+    server_name beadworks.khulega.online;
 
     client_max_body_size 25M;
 
@@ -26,13 +25,13 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
-        proxy_pass http://chairdekho_frontend;
+        proxy_pass http://amakund_frontend;
     }
 }
 
 server {
     listen 80;
-    server_name api.chairdekho.in;
+    server_name api.beadworks.khulega.online;
 
     client_max_body_size 25M;
 
@@ -42,6 +41,6 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_pass http://chairdekho_api;
+        proxy_pass http://amakund_api;
     }
 }

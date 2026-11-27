@@ -1,16 +1,16 @@
--- ChairDekho — PostgreSQL setup (run as superuser postgres)
+-- Amakund — PostgreSQL setup (run as superuser postgres)
 
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'chairdekho') THEN
-    CREATE ROLE chairdekho WITH LOGIN PASSWORD 'chairdekho';
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'amakund') THEN
+    CREATE ROLE amakund WITH LOGIN PASSWORD 'amakund';
   ELSE
-    ALTER ROLE chairdekho WITH LOGIN PASSWORD 'chairdekho';
+    ALTER ROLE amakund WITH LOGIN PASSWORD 'amakund';
   END IF;
 END
 $$;
 
-SELECT 'CREATE DATABASE chairdekho OWNER chairdekho'
-WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'chairdekho')\gexec
+SELECT 'CREATE DATABASE amakund OWNER amakund'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'amakund')\gexec
 
-GRANT ALL PRIVILEGES ON DATABASE chairdekho TO chairdekho;
+GRANT ALL PRIVILEGES ON DATABASE amakund TO amakund;

@@ -1,11 +1,11 @@
 [Unit]
-Description=ChairDekho Next.js frontend
-After=network.target chairdekho-backend.service
+Description=Amakund Next.js frontend (beadworks)
+After=network.target amakund-backend.service
 
 [Service]
 Type=simple
 User=ec2-user
-WorkingDirectory=/srv/chairdekho/chairdekho-frontend
+WorkingDirectory=/srv/amakund/amakund-frontend
 Environment=NODE_ENV=production
 Environment=PORT=3101
 ExecStart=/usr/bin/npm run start

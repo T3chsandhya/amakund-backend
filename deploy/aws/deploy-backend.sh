@@ -2,7 +2,7 @@
 # Run on EC2 after git pull (also called from GitHub Actions). Idempotent.
 set -euo pipefail
 
-APP_DIR="${CHAIRDEKHO_BACKEND_DIR:-/srv/chairdekho/chairdekho-backend}"
+APP_DIR="${AMAKUND_BACKEND_DIR:-/srv/amakund/amakund-backend}"
 cd "$APP_DIR"
 
 git fetch origin main
@@ -42,9 +42,9 @@ python -V
 pip install -q -r requirements.txt
 
 if command -v systemctl >/dev/null 2>&1; then
-  sudo systemctl restart chairdekho-backend
+  sudo systemctl restart amakund-backend
 else
   echo "systemctl not found — start uvicorn manually"
 fi
 
-echo "ChairDekho backend deploy done at $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+echo "Amakund backend deploy done at $(date -u +"%Y-%m-%dT%H:%M:%SZ")"

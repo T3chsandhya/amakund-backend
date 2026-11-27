@@ -44,26 +44,6 @@ def _normalize_colors(raw) -> list[dict]:
     return out[:6]
 
 
-def serialize_color_sibling(product) -> dict:
-    images = []
-    try:
-        state = sa_inspect(product)
-        if "images" not in state.unloaded:
-            images = [img.url for img in (product.images or [])]
-    except Exception:
-        pass
-    colors = _normalize_colors(getattr(product, "colors", None))
-    return {
-        "id": str(product.id),
-        "slug": product.slug,
-        "name": product.name,
-        "colors": colors,
-        "image": images[0] if images else None,
-        "price": product.price,
-        "mrp": product.mrp,
-    }
-
-
 def serialize_product(product, include_relations=True) -> dict:
     def _loaded(name: str):
         """Return relationship only if already eagerly loaded (async-safe)."""
@@ -95,8 +75,6 @@ def serialize_product(product, include_relations=True) -> dict:
         "is_active": product.is_active,
         "metafields": product.metafields or {},
         "colors": _normalize_colors(getattr(product, "colors", None)),
-        "color_group_id": getattr(product, "color_group_id", None),
-        "color_siblings": [],
         "seo_title": getattr(product, "seo_title", None) or "",
         "seo_description": getattr(product, "seo_description", None) or "",
         "created_at": product.created_at.isoformat() if product.created_at else None,
