@@ -109,10 +109,18 @@ class Settings(BaseSettings):
     DELHIVERY_SELLER_GSTIN: str = ""
     DELHIVERY_HSN_CODE: str = "7117"
 
-    # Media storage: "auto" uses BunnyCDN when configured, otherwise local disk
+    # Media: auto (S3 → Bunny → local) | local | s3 | bunny
     STORAGE_BACKEND: str = "auto"
     # Local upload directory; relative paths resolve against the backend root
     UPLOAD_DIR: str = ""
+
+    # AWS S3 + CloudFront (STORAGE_BACKEND=s3 or auto when configured)
+    AWS_S3_BUCKET: str = ""
+    AWS_S3_REGION: str = "ap-south-1"
+    AWS_S3_PREFIX: str = ""
+    AWS_CLOUDFRONT_URL: str = ""
+    AWS_ACCESS_KEY_ID: str = ""
+    AWS_SECRET_ACCESS_KEY: str = ""
 
     BUNNY_STORAGE_ZONE: str = ""
     BUNNY_STORAGE_API_KEY: str = ""
