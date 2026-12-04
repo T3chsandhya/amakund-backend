@@ -67,7 +67,7 @@ def _api_public_base() -> str:
 
     Preference:
     1. API_PUBLIC_URL (full URL, optional)
-    2. Derive from FRONTEND_URL (e.g. beadworks.khulega.online → api.beadworks.khulega.online)
+    2. Derive from FRONTEND_URL (e.g. beadworks.milega.online → api.beadworks.milega.online)
     3. Localhost for development
     """
     base = (settings.API_PUBLIC_URL or "").rstrip("/")
@@ -87,7 +87,7 @@ def _api_public_base() -> str:
 
 
 def _frontend_base() -> str:
-    return (settings.FRONTEND_URL or "https://beadworks.khulega.online").rstrip("/")
+    return (settings.FRONTEND_URL or "https://beadworks.milega.online").rstrip("/")
 
 
 async def _build_checkout(
@@ -143,8 +143,8 @@ def _customer_email(customer: dict) -> str:
         return email
     phone = "".join(ch for ch in str(customer.get("mobile") or "") if ch.isdigit())
     if phone:
-        return f"{phone}@orders.beadworks.khulega.online"
-    return "orders@beadworks.khulega.online"
+        return f"{phone}@orders.beadworks.milega.online"
+    return "orders@beadworks.milega.online"
 
 
 async def create_payment_order(

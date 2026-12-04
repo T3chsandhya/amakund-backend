@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     API_V1_PREFIX: str = "/api/v1"
     FRONTEND_URL: str = "http://localhost:3000"
-    # Public API base for PayU surl/furl (e.g. https://api.beadworks.khulega.online/api/v1)
+    # Public API base for PayU surl/furl (e.g. https://api.beadworks.milega.online/api/v1)
     API_PUBLIC_URL: str = ""
     # Comma-separated extra origins (e.g. preview URL + custom domain)
     CORS_ORIGINS: str = ""

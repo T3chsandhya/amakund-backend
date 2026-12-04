@@ -1,5 +1,5 @@
 # Amakund / beadworks @ khulega-online EC2 — separate file; do not edit other site vhosts.
-# After DNS: sudo certbot --nginx -d beadworks.khulega.online -d api.beadworks.khulega.online
+# After DNS: sudo certbot --nginx -d beadworks.milega.online -d api.beadworks.milega.online
 
 upstream amakund_frontend {
     server 127.0.0.1:3101;
@@ -13,7 +13,7 @@ upstream amakund_api {
 
 server {
     listen 80;
-    server_name beadworks.khulega.online;
+    server_name beadworks.milega.online;
 
     client_max_body_size 25M;
 
@@ -31,7 +31,7 @@ server {
 
 server {
     listen 80;
-    server_name api.beadworks.khulega.online;
+    server_name api.beadworks.milega.online;
 
     client_max_body_size 25M;
 

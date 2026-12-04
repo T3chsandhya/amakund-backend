@@ -34,9 +34,11 @@ def build_otp_body(otp: str, name: str = "") -> str:
     display_name = (name or "").strip() or "Customer"
     template = (settings.EXOTEL_OTP_BODY_TEMPLATE or "").strip()
     if not template:
+        # Must match EXOTEL_DLT_TEMPLATE_ID on file (shared with Khulega/AFARM until Amakund has its own DLT).
         template = (
-            "Hi {name}, your OTP is {otp} for Amakund Producer Company Limited. "
-            "It is valid for 10 minutes. Please do not share this OTP with anyone."
+            "Hi {name}, your OTP is {otp} for Khulega Online by "
+            "Sandhya Technology Solutions and Operations. It is valid for 10 minutes. "
+            "Please do not share this OTP with anyone."
         )
     return template.format(name=display_name, otp=str(otp))
 
